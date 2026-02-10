@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruLeads - Real Estate Lead Generator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>TruLeads</h1>
+            <p class="subtitle">AI-Powered Real Estate Lead Generator</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Search Form -->
+        <section class="search-panel">
+            <h2>Find Real Estate Leads</h2>
+            <form id="searchForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Lead Type</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="lead_type" value="seller" checked>
+                                <span class="toggle-btn">Seller Leads</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="lead_type" value="buyer">
+                                <span class="toggle-btn">Buyer Leads</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group location-group">
+                        <label for="location">Location (US Only)</label>
+                        <div class="autocomplete-wrapper">
+                            <input type="text" id="location" name="location"
+                                   placeholder="Start typing a city..." required
+                                   autocomplete="off">
+                            <div id="autocompleteDropdown" class="autocomplete-dropdown hidden">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label for="radius">Radius (miles)</label>
+                        <select id="radius" name="radius_miles">
+                            <option value="5">5 miles</option>
+                            <option value="10">10 miles</option>
+                            <option value="25" selected>25 miles</option>
+                            <option value="50">50 miles</option>
+                            <option value="100">100 miles</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Number of Leads</label>
+                        <select id="quantity" name="quantity">
+                            <option value="10">10 leads</option>
+                            <option value="30" selected>30 leads</option>
+                            <option value="50">50 leads</option>
+                            <option value="100">100 leads</option>
+                            <option value="500">500 leads</option>
+                            <option value="1000">1000 leads</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="searchBtn" class="btn-primary">
+                    Search for Leads
+                </button>
+            </form>
+        </section>
+
+        <!-- Progress -->
+        <section id="progressSection" class="progress-section hidden">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="progressText">Searching for leads...</p>
+        </section>
+
+        <!-- Results -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-header">
+                <h2>Results <span id="resultCount"></span></h2>
+                <div class="results-actions">
+                    <button id="exportCsvBtn" class="btn-secondary">Export CSV</button>
+                </div>
+            </div>
+
+            <div id="messageBox" class="message-box hidden"></div>
+
+            <div class="table-container">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Type</th>
+                            <th>Price</th>
+                            <th>Intent</th>
+                            <th>Urgency</th>
+                            <th>Score</th>
+                            <th>Source</th>
+                            <th>AI Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>TruLeads Real Estate Lead Generator &mdash; US Market Only</p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
